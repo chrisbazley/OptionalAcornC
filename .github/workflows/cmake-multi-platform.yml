@@ -141,3 +141,22 @@ jobs:
         run: cmake -S . -B build-tcc -DCMAKE_C_COMPILER="$RUNNER_TEMP/tcc/bin/tcc" -DCMAKE_C_FLAGS=-Werror=null-to-nonoptional -DUSE_OPTIONAL=ON -DCMAKE_BUILD_TYPE=Release
       - name: Build
         run: cmake --build build-tcc --parallel 2
+
+  optional-sdcc:
+    name: _Optional SDCC Z80
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chrisbazley/strb_t/.github/actions/setup-sdcc@69038d6d0b36c71e002111fc95a8b3ccf9bced9b # r17429 snapshot
+
+      - name: Compile the public header checks
+        env:
+          CFLAGS: -mz80 --std-c99 --strictaliasing --enable-warning 378
+        run: |
+          sdcc --help 2>&1 | grep -F -- --strictaliasing
+          cmake -S . -B build-sdcc -DCMAKE_SYSTEM_NAME=Generic \
+            -DCMAKE_SYSTEM_PROCESSOR=z80 -DCMAKE_C_COMPILER=sdcc \
+            -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
+            -DUSE_OPTIONAL=ON -DWARNINGS_AS_ERRORS=ON
+          cmake --build build-sdcc --target OptionalAcornCHeaders --parallel 2
