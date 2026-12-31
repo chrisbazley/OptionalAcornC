@@ -27,6 +27,8 @@
 
  #ifndef __event_h
  #define __event_h
+
+ #include <stdint.h>
  
  #ifndef __wimp_h
  #include "wimp.h"
@@ -41,7 +43,7 @@
                                   IdBlock       *id_block,
                                   void *handle);
  
- typedef int (ToolboxEventHandler) (int event_code,
+ typedef int (ToolboxEventHandler) (int32_t event_code,
                                      ToolboxEvent  *event,
                                      IdBlock       *id_block,
                                      void *handle);
@@ -80,16 +82,16 @@
  _Optional _kernel_oserror *event_deregister_wimp_handler (ObjectId object_id, int event_code,
                                                            WimpEventHandler *handler, void *handle);
  
- _Optional _kernel_oserror *event_deregister_wimp_handlers_for_object (int object_id);
+ _Optional _kernel_oserror *event_deregister_wimp_handlers_for_object (ObjectId object_id);
  
  
- _Optional _kernel_oserror *event_register_toolbox_handler (ObjectId object_id, int event_code,
+ _Optional _kernel_oserror *event_register_toolbox_handler (ObjectId object_id, int32_t event_code,
                                                             ToolboxEventHandler *handler, void *handle);
  
- _Optional _kernel_oserror *event_deregister_toolbox_handler (ObjectId object_id, int event_code,
+ _Optional _kernel_oserror *event_deregister_toolbox_handler (ObjectId object_id, int32_t event_code,
                                                               ToolboxEventHandler *handler, void *handle);
  
- _Optional _kernel_oserror *event_deregister_toolbox_handlers_for_object (int object_id);
+ _Optional _kernel_oserror *event_deregister_toolbox_handlers_for_object (ObjectId object_id);
  
  _Optional _kernel_oserror *event_register_message_handler (int msg_no, WimpMessageHandler *handler, void *handle);
  
