@@ -1,4 +1,5 @@
 #include <limits.h>
+#include <stdint.h>
 #include "colourdbox.h"
 #include "dcs.h"
 #include "event.h"
@@ -96,4 +97,25 @@ void null_buffer_size_queries(void)
     (void)proginfo_get_title(0, 0, 0, size, &length);
     (void)proginfo_get_version(0, 0, 0, size, &length);
   }
+}
+
+/* Toolbox event codes, object classes and component IDs exceed 16-bit int.
+ * Check that the types and the handler prototype can carry those values. */
+const ObjectId large_object_id = 0x12345678;
+const ObjectClass saveas_class = SaveAs_ObjectClass;
+const ComponentId large_component_id = 0x82bc03;
+const EventInterest saveas_interest = { SaveAs_AboutToBeShown, SaveAs_ObjectClass };
+const ToolboxEventHeader saveas_header = {
+    .event_code = SaveAs_AboutToBeShown,
+    .flags = 0x80000000u,
+};
+
+ToolboxEventHandler check_toolbox_handler;
+int check_toolbox_handler(int32_t event_code, ToolboxEvent *event,
+                          IdBlock *id_block, void *handle)
+{
+    (void)event;
+    (void)id_block;
+    (void)handle;
+    return event_code == SaveAs_AboutToBeShown;
 }
