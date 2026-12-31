@@ -31,6 +31,8 @@
 
  #ifndef __toolbox_h
  #define __toolbox_h
+
+ #include <stdint.h>
  
  #ifndef __kernel_h
  #include "kernel.h"
@@ -51,9 +53,9 @@
   ****************************************************************************/
  
  
- typedef int ObjectId;            /* abstract Object Id (as used by client apps)         */
- typedef int ComponentId;         /* component Id within an Object (eg gadget in Window) */
- typedef int ObjectClass;         /* the abstract class of an Object                     */
+ typedef int32_t ObjectId;        /* abstract Object Id (as used by client apps)         */
+ typedef int32_t ComponentId;    /* component Id within an Object (eg gadget in Window) */
+ typedef int32_t ObjectClass;    /* the abstract class of an Object                     */
  
  #define NULL_ObjectId    (ObjectId)0
  #define NULL_ComponentId (ComponentId)-1
@@ -254,7 +256,7 @@
  
  typedef struct
  {
-   int             code;                       /* pair of event code and object class */
+   int32_t         code;                       /* pair of event code and object class */
    ObjectClass     object_class;               /* used in Toolbox_RegisterPostFilter  */
  } EventInterest;
  
@@ -293,10 +295,10 @@
  
  typedef struct
  {
-   unsigned int     size;
-   int              reference_number;
-   unsigned int     event_code;
-   unsigned int     flags;
+   uint32_t         size;
+   int32_t          reference_number;
+   uint32_t         event_code;
+   uint32_t         flags;
  } ToolboxEventHeader;
  
  
@@ -306,7 +308,7 @@
    union
    {
      char          bytes [212];
-     int           words [53];
+     int32_t       words [53];
    } data;
  } ToolboxEvent;    /* generic structure of a Toolbox Event block */
  
@@ -598,7 +600,7 @@
   *                 int          wimp_version            - wimp version * 100 (must be >= 310)
   *                 const int   *wimp_messages           - list of wimp messages that client wishes
   *                                                        to receive
-  *                 const int   *toolbox_events          - list of toolbox events that the task
+  *                 const int32_t *toolbox_events         - list of toolbox events that the task
   *                                                        wishes to receive
   *                 const char     *directory            - name of dir holding resources
   *                 MessagesFD     *mfd                  - destination for messages file descriptor
@@ -616,7 +618,7 @@
  extern _Optional _kernel_oserror *toolbox_initialise ( unsigned int flags,
                                               int wimp_version,
                                               const int *wimp_messages,
-                                              const int *toolbox_events,
+                                              const int32_t *toolbox_events,
                                               const char *directory,
                                               MessagesFD *mfd,
                                               IdBlock *idb,
