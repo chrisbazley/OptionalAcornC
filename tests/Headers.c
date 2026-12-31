@@ -141,3 +141,41 @@ int check_toolbox_handler(int32_t event_code, ToolboxEvent *event,
     (void)handle;
     return event_code == SaveAs_AboutToBeShown;
 }
+
+/* A Wimp message action code may also exceed the range of a 16-bit int. */
+const WimpMessage mode_change_message = {
+    .hdr = {.action_code = Wimp_MModeChange},
+};
+
+static int check_wimp_message_handler(WimpMessage *message, void *handle)
+{
+    (void)handle;
+    return message->hdr.action_code == Wimp_MModeChange;
+}
+
+/* Match the function signatures, not just calls that can narrow implicitly. */
+typedef _Optional _kernel_oserror *MessageHandlerRegistration(
+    int32_t msg_no, WimpMessageHandler *handler, void *handle);
+
+MessageHandlerRegistration *register_message_handler = event_register_message_handler;
+MessageHandlerRegistration *deregister_message_handler = event_deregister_message_handler;
+
+void check_wimp_message_interfaces(void)
+{
+    static int32_t messages[] = { Wimp_MModeChange, Wimp_MQuit };
+    static int32_t toolbox_events[] = { 0 };
+    char name[] = "Test";
+    int version, task;
+    MessagesFD mfd;
+    IdBlock idb;
+
+    (void)wimp_initialise(310, name, messages, &version, &task);
+    (void)wimp_add_messages(messages);
+    (void)wimp_remove_messages(messages);
+    (void)toolbox_initialise(0, 310, messages, toolbox_events, name,
+                             &mfd, &idb, &version, &task, 0);
+    (void)event_register_message_handler(Wimp_MModeChange,
+                                         check_wimp_message_handler, &task);
+    (void)event_deregister_message_handler(Wimp_MModeChange,
+                                           check_wimp_message_handler, &task);
+}
