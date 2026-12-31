@@ -42,7 +42,7 @@ extern "C"
 
 _Optional _kernel_oserror *wimp_initialise        (int version,
                                                   char *name,
-                                                  int *messages,
+                                                  int32_t *messages,
                                                   int *cversion,
                                                   int *task);
 
@@ -60,7 +60,7 @@ _Optional _kernel_oserror *wimp_open_window       (WimpOpenWindowBlock *show);
 
 _Optional _kernel_oserror *wimp_close_window      (int *window_handle);
 
-_Optional _kernel_oserror *wimp_poll              (int mask,
+_Optional _kernel_oserror *wimp_poll              (uint32_t mask,
                                                   WimpPollBlock *block,
                                                   int *pollword,
                                                   int *event_code);
@@ -147,7 +147,7 @@ int             wimp_report_error       (_kernel_oserror *er,
 
 _Optional _kernel_oserror *wimp_get_window_outline (WimpGetWindowOutlineBlock *block);
 
-_Optional _kernel_oserror *wimp_pollidle          (int mask,
+_Optional _kernel_oserror *wimp_pollidle          (uint32_t mask,
                                                   WimpPollBlock *block,
                                                   int time,
                                                   int *pollword,
@@ -242,9 +242,9 @@ _Optional _kernel_oserror *wimp_get_menu_state    (int report,
 /* no filter manager interface */
 
 /* do not use these in toolbox applications */
-_Optional _kernel_oserror *wimp_add_messages      (int *list);
+_Optional _kernel_oserror *wimp_add_messages      (int32_t *list);
 
-_Optional _kernel_oserror *wimp_remove_messages   (int *list);
+_Optional _kernel_oserror *wimp_remove_messages   (int32_t *list);
 
 _Optional _kernel_oserror *wimp_set_colour_mapping (int which_palette,
                                                   int *bpp1,

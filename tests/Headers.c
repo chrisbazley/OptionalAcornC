@@ -99,6 +99,28 @@ void null_buffer_size_queries(void)
   }
 }
 
+/* Poll masks must preserve high bits, including when clearing a low bit. */
+#if Wimp_Poll_SaveFPRegs != 0x1000000u
+#error Wimp poll masks must be usable in preprocessing expressions
+#endif
+typedef char poll_fp_bit_check[(Wimp_Poll_SaveFPRegs == 0x1000000u) ? 1 : -1];
+typedef char poll_clear_null_check[
+    ((~Wimp_Poll_NullMask & 0x1000000u) == 0x1000000u) ? 1 : -1];
+
+void poll_masks(void)
+{
+    uint32_t mask = Wimp_Poll_UserMessageMask | Wimp_Poll_SaveFPRegs;
+    (void)event_get_mask(&mask);
+    (void)event_set_mask(mask);
+}
+
+_Optional _kernel_oserror *event_set_mask(uint32_t mask);
+_Optional _kernel_oserror *event_get_mask(uint32_t *mask);
+_Optional _kernel_oserror *wimp_poll(uint32_t mask, WimpPollBlock *block,
+                                    int *pollword, int *event_code);
+_Optional _kernel_oserror *wimp_pollidle(uint32_t mask, WimpPollBlock *block,
+                                        int time, int *pollword, int *event_code);
+
 /* Toolbox event codes, object classes and component IDs exceed 16-bit int.
  * Check that the types and the handler prototype can carry those values. */
 const ObjectId large_object_id = 0x12345678;
@@ -118,4 +140,42 @@ int check_toolbox_handler(int32_t event_code, ToolboxEvent *event,
     (void)id_block;
     (void)handle;
     return event_code == SaveAs_AboutToBeShown;
+}
+
+/* A Wimp message action code may also exceed the range of a 16-bit int. */
+const WimpMessage mode_change_message = {
+    .hdr = {.action_code = Wimp_MModeChange},
+};
+
+static int check_wimp_message_handler(WimpMessage *message, void *handle)
+{
+    (void)handle;
+    return message->hdr.action_code == Wimp_MModeChange;
+}
+
+/* Match the function signatures, not just calls that can narrow implicitly. */
+typedef _Optional _kernel_oserror *MessageHandlerRegistration(
+    int32_t msg_no, WimpMessageHandler *handler, void *handle);
+
+MessageHandlerRegistration *register_message_handler = event_register_message_handler;
+MessageHandlerRegistration *deregister_message_handler = event_deregister_message_handler;
+
+void check_wimp_message_interfaces(void)
+{
+    static int32_t messages[] = { Wimp_MModeChange, Wimp_MQuit };
+    static int32_t toolbox_events[] = { 0 };
+    char name[] = "Test";
+    int version, task;
+    MessagesFD mfd;
+    IdBlock idb;
+
+    (void)wimp_initialise(310, name, messages, &version, &task);
+    (void)wimp_add_messages(messages);
+    (void)wimp_remove_messages(messages);
+    (void)toolbox_initialise(0, 310, messages, toolbox_events, name,
+                             &mfd, &idb, &version, &task, 0);
+    (void)event_register_message_handler(Wimp_MModeChange,
+                                         check_wimp_message_handler, &task);
+    (void)event_deregister_message_handler(Wimp_MModeChange,
+                                           check_wimp_message_handler, &task);
 }
