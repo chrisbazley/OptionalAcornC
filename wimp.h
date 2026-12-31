@@ -869,11 +869,11 @@ typedef struct
 {
     struct
     {
-        int    size;
-        int    sender;
-        int    my_ref;
-        int    your_ref;
-        int    action_code;
+        int     size;
+        int     sender;
+        int     my_ref;
+        int     your_ref;
+        int32_t action_code;
     } hdr;
 
     union

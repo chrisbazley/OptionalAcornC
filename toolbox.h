@@ -598,9 +598,9 @@
   *   Description : called by client when initialising the application
   *   In          : unsigned int flags
   *                 int          wimp_version            - wimp version * 100 (must be >= 310)
-  *                 const int   *wimp_messages           - list of wimp messages that client wishes
+  *                 const int32_t *wimp_messages         - list of wimp messages that client wishes
   *                                                        to receive
-  *                 const int32_t *toolbox_events         - list of toolbox events that the task
+  *                 const int32_t *toolbox_events        - list of toolbox events that the task
   *                                                        wishes to receive
   *                 const char     *directory            - name of dir holding resources
   *                 MessagesFD     *mfd                  - destination for messages file descriptor
@@ -617,7 +617,7 @@
  
  extern _Optional _kernel_oserror *toolbox_initialise ( unsigned int flags,
                                               int wimp_version,
-                                              const int *wimp_messages,
+                                              const int32_t *wimp_messages,
                                               const int32_t *toolbox_events,
                                               const char *directory,
                                               MessagesFD *mfd,

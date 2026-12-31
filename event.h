@@ -93,9 +93,9 @@
  
  _Optional _kernel_oserror *event_deregister_toolbox_handlers_for_object (ObjectId object_id);
  
- _Optional _kernel_oserror *event_register_message_handler (int msg_no, WimpMessageHandler *handler, void *handle);
+ _Optional _kernel_oserror *event_register_message_handler (int32_t msg_no, WimpMessageHandler *handler, void *handle);
  
- _Optional _kernel_oserror *event_deregister_message_handler (int msg_no, WimpMessageHandler *handler, void *handle);
+ _Optional _kernel_oserror *event_deregister_message_handler (int32_t msg_no, WimpMessageHandler *handler, void *handle);
  
  
  
