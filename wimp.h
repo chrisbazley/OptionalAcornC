@@ -34,6 +34,8 @@
 #ifndef __wimp_h
 #define __wimp_h
 
+#include <stdint.h>
+
 #if !defined(USE_OPTIONAL) && !defined(_Optional)
 #define _Optional
 #endif
@@ -127,21 +129,21 @@
 
 /* flags passed in r0 to SWI Wimp_Poll */
 
-#define Wimp_Poll_NullMask                   (1u << 0)
-#define Wimp_Poll_RedrawWindowRequestMask    (1u << 1)
-#define Wimp_Poll_PointerLeavingWindowMask   (1u << 4)
-#define Wimp_Poll_PointerEnteringWindowMask  (1u << 5)
-#define Wimp_Poll_MouseClickMask             (1u << 6)
-#define Wimp_Poll_KeyPressedMask             (1u << 8)
-#define Wimp_Poll_LoseCaretMask              (1u << 11)
-#define Wimp_Poll_GainCaretMask              (1u << 12)
-#define Wimp_Poll_PollWordNonZeroMask        (1u << 13)
-#define Wimp_Poll_UserMessageMask            (1u << 17)
-#define Wimp_Poll_UserMessageRecordedMask    (1u << 18)
-#define Wimp_Poll_UserMessageAcknowledgeMask (1u << 19)
-#define Wimp_Poll_PollWord                   (1u << 22)
-#define Wimp_Poll_PollWordHighPriority       (1u << 23)
-#define Wimp_Poll_SaveFPRegs                 (1u << 24)
+#define Wimp_Poll_NullMask                   (UINT32_C(1) << 0)
+#define Wimp_Poll_RedrawWindowRequestMask    (UINT32_C(1) << 1)
+#define Wimp_Poll_PointerLeavingWindowMask   (UINT32_C(1) << 4)
+#define Wimp_Poll_PointerEnteringWindowMask  (UINT32_C(1) << 5)
+#define Wimp_Poll_MouseClickMask             (UINT32_C(1) << 6)
+#define Wimp_Poll_KeyPressedMask             (UINT32_C(1) << 8)
+#define Wimp_Poll_LoseCaretMask              (UINT32_C(1) << 11)
+#define Wimp_Poll_GainCaretMask              (UINT32_C(1) << 12)
+#define Wimp_Poll_PollWordNonZeroMask        (UINT32_C(1) << 13)
+#define Wimp_Poll_UserMessageMask            (UINT32_C(1) << 17)
+#define Wimp_Poll_UserMessageRecordedMask    (UINT32_C(1) << 18)
+#define Wimp_Poll_UserMessageAcknowledgeMask (UINT32_C(1) << 19)
+#define Wimp_Poll_PollWord                   (UINT32_C(1) << 22)
+#define Wimp_Poll_PollWordHighPriority       (UINT32_C(1) << 23)
+#define Wimp_Poll_SaveFPRegs                 (UINT32_C(1) << 24)
 
 
 /* flags passed in r1 to SWI Wimp_ReportError */

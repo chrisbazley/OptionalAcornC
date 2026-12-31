@@ -69,9 +69,9 @@
  
  /* ------------------------------------- getting/setting poll mask -------------------------------- */
  
- extern _Optional _kernel_oserror *event_set_mask (unsigned int mask);
+ extern _Optional _kernel_oserror *event_set_mask (uint32_t mask);
  
- extern _Optional _kernel_oserror *event_get_mask (unsigned int *mask);
+ extern _Optional _kernel_oserror *event_get_mask (uint32_t *mask);
  
  
  /* ------------------------------------ event handler registering ------------------------------- */

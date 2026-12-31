@@ -60,7 +60,7 @@ _Optional _kernel_oserror *wimp_open_window       (WimpOpenWindowBlock *show);
 
 _Optional _kernel_oserror *wimp_close_window      (int *window_handle);
 
-_Optional _kernel_oserror *wimp_poll              (int mask,
+_Optional _kernel_oserror *wimp_poll              (uint32_t mask,
                                                   WimpPollBlock *block,
                                                   int *pollword,
                                                   int *event_code);
@@ -147,7 +147,7 @@ int             wimp_report_error       (_kernel_oserror *er,
 
 _Optional _kernel_oserror *wimp_get_window_outline (WimpGetWindowOutlineBlock *block);
 
-_Optional _kernel_oserror *wimp_pollidle          (int mask,
+_Optional _kernel_oserror *wimp_pollidle          (uint32_t mask,
                                                   WimpPollBlock *block,
                                                   int time,
                                                   int *pollword,
