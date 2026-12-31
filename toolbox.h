@@ -326,8 +326,8 @@
  typedef struct
  {
    ToolboxEventHeader hdr;
-   int                errnum;
-   char               errmess [256-20-sizeof(ToolboxEventHeader)-sizeof(ObjectId)-sizeof(ComponentId)-sizeof(int)];
+   int32_t            errnum;
+   char               errmess [256-20-sizeof(ToolboxEventHeader)-sizeof(ObjectId)-sizeof(ComponentId)-sizeof(int32_t)];
  } ToolboxErrorEvent;
  
  
