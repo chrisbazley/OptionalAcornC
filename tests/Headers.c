@@ -179,3 +179,21 @@ void check_wimp_message_interfaces(void)
     (void)event_deregister_message_handler(Wimp_MModeChange,
                                            check_wimp_message_handler, &task);
 }
+
+/* Both error structures must preserve positive and negative 32-bit values. */
+typedef char kernel_error_number_width[
+    sizeof(((_kernel_oserror *)0)->errnum) * CHAR_BIT == 32 ? 1 : -1];
+typedef char toolbox_error_number_width[
+    sizeof(((ToolboxErrorEvent *)0)->errnum) * CHAR_BIT == 32 ? 1 : -1];
+
+const _kernel_oserror large_kernel_error = {.errnum = 0x80b633};
+const ToolboxErrorEvent large_toolbox_error = {.errnum = 0x131c3};
+const _kernel_oserror serious_kernel_error = {.errnum = INT32_MIN};
+const ToolboxErrorEvent serious_toolbox_error = {.errnum = INT32_MIN};
+
+int check_error_numbers(_kernel_oserror const *error,
+                        ToolboxErrorEvent const *event)
+{
+    return error->errnum == 0x80b633 || error->errnum == INT32_MIN ||
+           event->errnum == 0x131c3 || event->errnum == INT32_MIN;
+}
