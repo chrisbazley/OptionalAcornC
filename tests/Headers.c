@@ -99,6 +99,28 @@ void null_buffer_size_queries(void)
   }
 }
 
+/* Poll masks must preserve high bits, including when clearing a low bit. */
+#if Wimp_Poll_SaveFPRegs != 0x1000000u
+#error Wimp poll masks must be usable in preprocessing expressions
+#endif
+typedef char poll_fp_bit_check[(Wimp_Poll_SaveFPRegs == 0x1000000u) ? 1 : -1];
+typedef char poll_clear_null_check[
+    ((~Wimp_Poll_NullMask & 0x1000000u) == 0x1000000u) ? 1 : -1];
+
+void poll_masks(void)
+{
+    uint32_t mask = Wimp_Poll_UserMessageMask | Wimp_Poll_SaveFPRegs;
+    (void)event_get_mask(&mask);
+    (void)event_set_mask(mask);
+}
+
+_Optional _kernel_oserror *event_set_mask(uint32_t mask);
+_Optional _kernel_oserror *event_get_mask(uint32_t *mask);
+_Optional _kernel_oserror *wimp_poll(uint32_t mask, WimpPollBlock *block,
+                                    int *pollword, int *event_code);
+_Optional _kernel_oserror *wimp_pollidle(uint32_t mask, WimpPollBlock *block,
+                                        int time, int *pollword, int *event_code);
+
 /* Toolbox event codes, object classes and component IDs exceed 16-bit int.
  * Check that the types and the handler prototype can carry those values. */
 const ObjectId large_object_id = 0x12345678;
