@@ -9,7 +9,7 @@
 #endif
 
 typedef struct {
-   int errnum;
+   int32_t errnum;
    char errmess[256];
 } _kernel_oserror;
 
